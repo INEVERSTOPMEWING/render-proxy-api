@@ -44,6 +44,9 @@ app.get("/health", (req, res) => res.send("ok"));
 // ---- API: SHAPES Chat ----
 app.post("/api/shapes-chat", async (req, res) => {
   try {
+    console.log("Incoming body:", req.body);
+    console.log("Model used:", req.body.model || `shapesinc/${process.env.SHAPE_USERNAME || ""}`);
+    console.log("Key present?", !!process.env.SHAPES_API_KEY);
     const { message, model, sender } = req.body || {};
     if (!message) return res.status(400).json({ error: "message required" });
 
@@ -71,6 +74,7 @@ app.post("/api/shapes-chat", async (req, res) => {
 // ---- API: News ----
 app.get("/api/news", async (req, res) => {
   try {
+    
     const q = req.query.q || "general";
     const lang = req.query.lang || "en";
 
